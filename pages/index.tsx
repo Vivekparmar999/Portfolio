@@ -124,7 +124,7 @@ export default function Home() {
           </div>
           <div className="text-v9-light-grey font-light mt-8">
             <p className="">
-              I`m a software engineer based in{' '}
+              I`m a <span className="font-bold">Senior AI-Native Full-Stack Engineer</span> based in{' '}
               <Anchor
                 href="https://www.google.com/maps/place/Ahmedabad,+Gujarat/@23.0204741,72.4149257,11z"
                 target="_blank"
