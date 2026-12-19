@@ -5,6 +5,7 @@
 /.pnp
 .pnp.js
 .yarn/install-state.gz
+.env
 
 # testing
 /coverage
@@ -39,3 +40,5 @@ next-env.d.ts
 public/sitemap.xml
 public/sitemap*.xml
 public/robots.txt
+# generated prebuild (scripts/build-knowledge.mjs)
+public/llms-full.txt

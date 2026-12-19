@@ -1,0 +1,5 @@
+{
+  "professional": ["Sitecore", ".NET", "Angular", "JavaScript", "Adobe Experience Manager", "jQuery", "React", "Next.js", "HTML5", "CSS3"],
+  "databases": ["MySQL", "MongoDB", "Redis"],
+  "tools": ["GitHub", "Octopus Deploy", "TeamCity"]
+}

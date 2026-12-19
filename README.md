@@ -17,6 +17,26 @@ To deploy Next.js app used [Vercel Platform](https://vercel.com)
 
 Set **Settings → Build and Deployment → Node.js Version** to **26.x** in Vercel. The committed `engines.node` setting takes precedence over the dashboard version. Deploy the updated commit to apply it; existing deployments are not changed.
 
+## AI chat assistant
+
+The floating chat bubble (`components/ChatWidget.tsx`) answers visitors' questions about Vivek. It calls a separate FastAPI backend (the **AI ChatBot** repo), which uses RAG over this site's data. The site needs:
+
+| Setting | Where | Value |
+| --- | --- | --- |
+| `NEXT_PUBLIC_CHAT_API_URL` | `.env.local` / Vercel env vars | Backend URL, e.g. `http://localhost:8000`. If empty, the widget is hidden. |
+| `CHATBOT_DEPLOY_HOOK_URL` | GitHub repo → Settings → Secrets → Actions | Backend on Vercel: its Deploy Hook URL. Used by `.github/workflows/reindex-chatbot.yml` |
+| `CHATBOT_API_URL`, `CHATBOT_ADMIN_TOKEN` | Same place | Only if the backend runs on a server with a disk instead (calls `/admin/reindex`) |
+
+How the bot's knowledge is kept current:
+
+1. Edit `data/*.json` (`experience`, `projects`, `skills`, `profile`). These files are the single source of truth for both the page and the bot.
+2. `predev`/`prebuild` runs `scripts/build-knowledge.mjs` → `public/llms-full.txt` (generated, gitignored).
+3. After a successful Vercel **Production** deployment, the GitHub Action triggers the backend's Deploy Hook. The backend rebuilds and re-reads `llms-full.txt` and the resume PDF, then chunks and embeds them.
+
+The chat history stays in the visitor's browser tab (`sessionStorage`). The widget sends the last few messages with each question, and the backend stores nothing.
+
+Skill icons are mapped by name in `pages/index.tsx` (`skillIcons`). Add an entry there when adding a new skill to `data/skills.json`; unknown skills get a generic icon.
+
 ## Quickly check code in browser
 
 [Code Github1s Link](https://github1s.com/Vivekparmar999/Portfolio)
@@ -94,6 +114,7 @@ Existing event names are preserved and case-sensitive.
 | Project source / demo | `project_source_click` / `project_demo_click` |
 | Skill / database / tool cards | `skill_card_click` / `database_card_click` / `tool_card_click` |
 | Show all/fewer projects, when there are more than six | `projects_toggle_click` |
+| Chat bubble open / message sent | `chat_open_click` / `chat_message_sent` |
 
 Enhanced measurement can additionally send `click`, `file_download`, and `scroll` events. These are separate from the custom events above. Filter by the custom event name to count a particular button; do not count all events as button clicks. Browser PDF-viewer toolbar actions are not instrumented; the site's download link is.
 

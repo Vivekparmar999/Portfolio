@@ -6,7 +6,9 @@
     "node": "26.x"
   },
   "scripts": {
+    "predev": "node scripts/build-knowledge.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/build-knowledge.mjs",
     "build": "next build",
     "postbuild": "next-sitemap --config next-sitemap.config.js",
     "start": "next start",

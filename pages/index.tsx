@@ -20,11 +20,13 @@ import {
   SiGithub,
   SiAngular
 } from "react-icons/si";
-import { TbBrandAdobe } from "react-icons/tb";
+import { TbBrandAdobe, TbCode } from "react-icons/tb";
 
 import eInfochipsLogo from '../images/Einfochips Logo.png';
 import innoventixSolutions from '../images/InnoventixSolutions.png';
 import experienceData from '../data/experience.json';
+import skillsData from '../data/skills.json';
+import profileData from '../data/profile.json';
 import { IconType } from 'react-icons';
 import React from 'react';
 import { sendGTMEvent, calculateYears, URLS } from '@/helpers/helpers';
@@ -37,7 +39,7 @@ export default function Home() {
   const sortedProjects = [...projectList].sort((a, b) => b.priority - a.priority);
   const visibleProjects = showAllProjects ? sortedProjects : sortedProjects.slice(0, 6);
   
-  const careerStartDate = new Date('2021-09-01');
+  const careerStartDate = new Date(profileData.careerStartDate);
   const yearsOfExperience = calculateYears(careerStartDate);
 
   //Added here to control logo height
@@ -50,28 +52,28 @@ export default function Home() {
   const [flippedDb, setFlippedDb] = useState<number | null>(null);
   const [flippedTool, setFlippedTool] = useState<number | null>(null);
 
-  const professionalSkillList : {icon: IconType, name: string}[] = [
-    {icon: SiSitecore, name: 'Sitecore'},
-    {icon: SiDotnet, name: '.NET'},
-    {icon: SiAngular, name: 'Angular'},
-    {icon: SiJavascript, name: 'JavaScript'},
-    {icon: TbBrandAdobe, name: 'Adobe Experience Manager'},
-    {icon: SiJquery, name: 'jQuery'},
-    {icon: SiReact, name: 'React'},
-    {icon: SiNextdotjs, name: 'Next.js'},
-    {icon: SiHtml5, name: 'HTML5'},
-    {icon: SiCss3, name: 'CSS3'}
-  ];
-  const databaseList : {icon: IconType, name: string}[] = [
-    {icon: SiMysql, name: 'MySQL'},
-    {icon: SiMongodb, name: 'MongoDB'},
-    {icon: SiRedis, name: 'Redis'}
-  ];
-  const toolsList : {icon: IconType, name: string}[] = [
-    {icon: SiGithub, name: 'GitHub'},
-    {icon: SiOctopusdeploy, name: 'Octopus Deploy'},
-    {icon: SiTeamcity, name: 'TeamCity'}
-  ];
+  const skillIcons: Record<string, IconType> = {
+    'Sitecore': SiSitecore,
+    '.NET': SiDotnet,
+    'Angular': SiAngular,
+    'JavaScript': SiJavascript,
+    'Adobe Experience Manager': TbBrandAdobe,
+    'jQuery': SiJquery,
+    'React': SiReact,
+    'Next.js': SiNextdotjs,
+    'HTML5': SiHtml5,
+    'CSS3': SiCss3,
+    'MySQL': SiMysql,
+    'MongoDB': SiMongodb,
+    'Redis': SiRedis,
+    'GitHub': SiGithub,
+    'Octopus Deploy': SiOctopusdeploy,
+    'TeamCity': SiTeamcity,
+  };
+  const withIcons = (names: string[]) => names.map((name) => ({ name, icon: skillIcons[name] ?? TbCode }));
+  const professionalSkillList = withIcons(skillsData.professional);
+  const databaseList = withIcons(skillsData.databases);
+  const toolsList = withIcons(skillsData.tools);
 
   const [roleIndex, setRoleIndex] = useState(0);
   const roles = [
@@ -226,7 +228,7 @@ export default function Home() {
 
       {/** Professional Skillset*/}
       <div className="mt-20 sm:mt-32" id="skills">
-        <h2 className="text-4x1 sm:text-5xl font-medium">
+        <h2 className="text-4xl sm:text-5xl font-medium">
           Professional Skillset
         </h2>
         <div className="mt-5">

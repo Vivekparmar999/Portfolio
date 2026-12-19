@@ -1,0 +1,36 @@
+# After Vercel finishes a production deployment of the portfolio, refresh the AI chatbot's knowledge.
+#
+# Backend on Vercel (recommended): set repo secret CHATBOT_DEPLOY_HOOK_URL
+#   (backend Vercel project -> Settings -> Git -> Deploy Hooks). Triggering it rebuilds the backend,
+#   and its build (python ingest.py --strict) re-reads llms-full.txt + the resume PDF.
+# Backend on a server with a disk (Render, Railway, local...): set CHATBOT_API_URL and
+#   CHATBOT_ADMIN_TOKEN instead; the workflow then calls POST /admin/reindex.
+name: Refresh AI chatbot knowledge
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment_status.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger chatbot refresh
+        env:
+          DEPLOY_HOOK: ${{ secrets.CHATBOT_DEPLOY_HOOK_URL }}
+          API_URL: ${{ secrets.CHATBOT_API_URL }}
+          TOKEN: ${{ secrets.CHATBOT_ADMIN_TOKEN }}
+        run: |
+          if [ -n "$DEPLOY_HOOK" ]; then
+            curl --fail-with-body -X POST "$DEPLOY_HOOK"
+          elif [ -n "$API_URL" ] && [ -n "$TOKEN" ]; then
+            # Free hosts may be asleep; retry while the backend wakes up.
+            curl --fail-with-body --retry 5 --retry-all-errors --retry-delay 20 --max-time 180 \
+              -X POST -H "Authorization: Bearer $TOKEN" "$API_URL/admin/reindex"
+          else
+            echo "No CHATBOT_DEPLOY_HOOK_URL or CHATBOT_API_URL/CHATBOT_ADMIN_TOKEN secrets set, skipping."
+          fi

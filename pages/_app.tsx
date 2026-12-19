@@ -8,6 +8,7 @@ import { useRouter } from 'next/router';
 import MetaTags from '@/components/meta/MetaTags';
 import { trackPageView } from '@/helpers/analytics';
 import { Analytics } from '@vercel/analytics/next';
+import ChatWidget from '@/components/ChatWidget';
 
 export default function App({ Component, pageProps }: AppProps) {
   const clientRouter = useRouter();
@@ -30,6 +31,7 @@ export default function App({ Component, pageProps }: AppProps) {
           </div>
         </div>
       </Context>
+      <ChatWidget />
       <Analytics />
     </>
   );
