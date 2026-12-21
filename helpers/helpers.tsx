@@ -23,7 +23,7 @@ export const badgeImage:{[badge:string]:string}={
     "next.js": "https://img.shields.io/badge/next.js-%23000000.svg?style=flat-square&logo=nextdotjs&logoColor=white",
     "vercel": "https://img.shields.io/badge/vercel-%23000000.svg?style=flat-square&logo=vercel&logoColor=white",
     "sqlite": "https://img.shields.io/badge/sqlite-%23039BE5.svg?style=flat-square&logo=sqlite&logoColor=%23FFCC2E",
-    "firebase": "https://img.shields.io/badge/sqlite-%23039BE5.svg?style=flat-square&logo=firebase&logoColor=%23FFCC2E",
+    "firebase": "https://img.shields.io/badge/firebase-%23039BE5.svg?style=flat-square&logo=firebase&logoColor=%23FFCC2E",
     "firebase authentication": "https://img.shields.io/badge/firebase_auth-%23039BE5.svg?style=flat-square&logo=firebase&logoColor=%23FFCC2E",
     "firestore database": "https://img.shields.io/badge/firestore_db-%23039BE5.svg?style=flat-square&logo=firebase&logoColor=%23FFCC2E",
     "firebase hosting": "https://img.shields.io/badge/firebase_hosting-%23039BE5.svg?style=flat-square&logo=firebase&logoColor=%23FFCC2E",

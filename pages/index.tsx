@@ -81,7 +81,7 @@ export default function Home() {
     '.Net Developer |',
     'Frontend Developer |',
   ];
-  const [text, setText] = useState('');
+  const [text, setText] = useState(roles[0]);
   const fullText = roles[roleIndex];
 
   useEffect(() => {
@@ -108,13 +108,13 @@ export default function Home() {
 
   return (
     <div className="relative my-10 sm:my-20">
-      <div className="mt-10 sm:mt-20 flex">
+      <section aria-label="Introduction" className="mt-10 sm:mt-20 flex">
         <div className="">
           <div className="text-4xl md:text-5xl font-medium">
-            <h1>Hey, I`m Vivek Parmar</h1>
+            <h1>Hey, I&apos;m Vivek Parmar</h1>
             <div className="mt-4">
               <span className="hidden sm:inline-block sm:text-2xl mr-4 md:text-3xl">
-                I`m a
+                I&apos;m a
               </span>
               <span className="text-v9-yellow whitespace-nowrap md:text-3xl sm:text-2xl text-xl">
                 {text}
@@ -126,7 +126,7 @@ export default function Home() {
           </div>
           <div className="text-v9-light-grey font-light mt-8">
             <p className="">
-              I`m a <span className="font-bold">Senior AI-Native Full-Stack Engineer</span> based in{' '}
+              I&apos;m a <span className="font-bold">Senior AI-Native Full-Stack Engineer</span> based in{' '}
               <Anchor
                 href="https://www.google.com/maps/place/Ahmedabad,+Gujarat/@23.0204741,72.4149257,11z"
                 target="_blank"
@@ -141,12 +141,12 @@ export default function Home() {
             </p>
           </div>
         </div>
-      </div>
+      </section>
 
       {/**Experience Section */}
-      <div className="mt-20 sm:mt-32" id="experience">
+      <section className="mt-20 sm:mt-32" id="experience" aria-labelledby="experience-heading">
         <div className="flex justify-between mb-6 items-center">
-          <h2 className="text-4xl sm:text-5xl font-medium">Experience</h2>
+          <h2 id="experience-heading" className="text-4xl sm:text-5xl font-medium">Experience</h2>
           <ButtonLink
             href={URLS.resume}
             onClick={() => { void sendGTMEvent("viewResume_btn_click"); }}
@@ -157,7 +157,7 @@ export default function Home() {
         <div className="text-v9-light-grey font-light mt-2 mb-4">
           For over {yearsOfExperience} years, I have cultivated a deep understanding and expertise
           in <span className="">Software Engineering</span>, always prioritizing
-          the users needs. In every project I undertake, my aim is to craft
+          the users&apos; needs. In every project I undertake, my aim is to craft
           tailored, intuitive, and thoroughly tested experiences that align the
           goals of companies with the expectations of users.
         </div>
@@ -166,7 +166,7 @@ export default function Home() {
         {experienceData.map((exp: any, expIdx) => (
           <React.Fragment key={expIdx}>
             <Hr width="100%" />
-            <div className="flex justify-between flex-col lg:flex-row">
+            <article className="flex justify-between flex-col lg:flex-row">
               <div className="text-4xl xl:text-4xl mb-6 lg:mb-0 flex items-center justify-center text-v9-light-grey font-light">
                 {exp.duration}
               </div>
@@ -180,16 +180,16 @@ export default function Home() {
                   />
                 )}
                 <div className="flex flex-col justify-between ml-6 sm:w-[500px]">
-                  <div className="text-xl sm:text-2xl font-semibold">
+                  <h3 className="text-xl sm:text-2xl font-semibold">
                     {exp.role}
-                  </div>
+                  </h3>
                   <div className="text-v9-light-grey text-lg font-light">
                     at <Anchor data-gtm_event={exp.gtmEvent} href={exp.companyUrl} className="text-white hover:text-[#C889E6] font-medium underline">{exp.company}</Anchor>
                   </div>
                   
                   {exp.projects.map((proj: any, projIdx: number) => (
                     <React.Fragment key={projIdx}>
-                      <div className="text-lg sm:text-xl mt-4 border-t border-v9-light-grey border-opacity-20 pt-4">
+                      <h4 className="text-lg sm:text-xl mt-4 border-t border-v9-light-grey border-opacity-20 pt-4">
                         Project - {proj.projectUrl ? (
                           <Anchor data-gtm_event={proj.gtmEvent} href={proj.projectUrl} className="text-[#C889E6] hover:underline font-medium">{proj.name}</Anchor>
                         ) : (
@@ -198,7 +198,7 @@ export default function Home() {
                         {proj.duration && (
                           <span className="text-sm text-v9-light-grey block sm:inline-block sm:ml-4 font-light">({proj.duration})</span>
                         )}
-                      </div>
+                      </h4>
                       <div className="text-light text-v9-light-grey mt-2">
                         <ul className="list-disc">
                           {proj.highlights.map((highlight: string, highIdx: number) => (
@@ -210,7 +210,7 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-            </div>
+            </article>
           </React.Fragment>
         ))}
 
@@ -224,11 +224,11 @@ export default function Home() {
         >
           See my Recommendation on Linkedin
         </a>
-      </div>
+      </section>
 
       {/** Professional Skillset*/}
-      <div className="mt-20 sm:mt-32" id="skills">
-        <h2 className="text-4xl sm:text-5xl font-medium">
+      <section className="mt-20 sm:mt-32" id="skills" aria-labelledby="skills-heading">
+        <h2 id="skills-heading" className="text-4xl sm:text-5xl font-medium">
           Professional Skillset
         </h2>
         <div className="mt-5">
@@ -236,15 +236,24 @@ export default function Home() {
             {professionalSkillList.map((skill, index) => (
               <div
                 key={index}
+                role="button"
+                tabIndex={0}
+                aria-label={skill.name}
                 className="relative h-32 [perspective:1000px] group"
                 onClick={() => {
                   setFlippedSkill(flippedSkill === index ? null : index);
                   void sendGTMEvent("skill_card_click", { skill_name: skill.name });
                 }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setFlippedSkill(flippedSkill === index ? null : index);
+                  }
+                }}
               >
                 <div className={`relative h-full w-full transition-transform duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] ${flippedSkill === index ? '[transform:rotateY(180deg)]' : ''}`}>
                   {/* Front */}
-                  <div className="absolute inset-0 flex items-center justify-center text-5xl border border-[#C889E6] rounded-md bg-v9-secondary-black [backface-visibility:hidden]">
+                  <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center text-5xl border border-[#C889E6] rounded-md bg-v9-secondary-black [backface-visibility:hidden]">
                     <div className="flex px-6 py-6 opacity-90 justify-center">
                       {React.createElement(skill.icon as React.ElementType)}
                     </div>
@@ -260,76 +269,94 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </div>
 
-      {/**Database */}
-      <h3 className="text-3xl font-medium mt-5 sm:mt-8">Database</h3>
-      <div className="mt-5">
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 grids-row-auto auto-rows-fr gap-x-6 gap-y-6">
-          {databaseList.map((db, index) => (
-            <div
-              key={index}
-              className="relative h-32 [perspective:1000px] group"
-              onClick={() => {
-                setFlippedDb(flippedDb === index ? null : index);
-                void sendGTMEvent("database_card_click", { skill_name: db.name });
-              }}
-            >
-              <div className={`relative h-full w-full transition-transform duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] ${flippedDb === index ? '[transform:rotateY(180deg)]' : ''}`}>
-                {/* Front */}
-                <div className="absolute inset-0 flex items-center justify-center text-5xl border border-[#C889E6] rounded-md bg-v9-secondary-black [backface-visibility:hidden]">
-                  <div className="flex px-6 py-6 opacity-90 justify-center">
-                    {React.createElement(db.icon as React.ElementType)}
+        {/**Database */}
+        <h3 className="text-3xl font-medium mt-5 sm:mt-8">Database</h3>
+        <div className="mt-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 grids-row-auto auto-rows-fr gap-x-6 gap-y-6">
+            {databaseList.map((db, index) => (
+              <div
+                key={index}
+                role="button"
+                tabIndex={0}
+                aria-label={db.name}
+                className="relative h-32 [perspective:1000px] group"
+                onClick={() => {
+                  setFlippedDb(flippedDb === index ? null : index);
+                  void sendGTMEvent("database_card_click", { skill_name: db.name });
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setFlippedDb(flippedDb === index ? null : index);
+                  }
+                }}
+              >
+                <div className={`relative h-full w-full transition-transform duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] ${flippedDb === index ? '[transform:rotateY(180deg)]' : ''}`}>
+                  {/* Front */}
+                  <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center text-5xl border border-[#C889E6] rounded-md bg-v9-secondary-black [backface-visibility:hidden]">
+                    <div className="flex px-6 py-6 opacity-90 justify-center">
+                      {React.createElement(db.icon as React.ElementType)}
+                    </div>
                   </div>
-                </div>
-                {/* Back */}
-                <div className="absolute inset-0 flex items-center justify-center border border-[#C573E6] border-2 rounded-md bg-v9-secondary-black [backface-visibility:hidden] [transform:rotateY(180deg)] shadow-md shadow-[#5904A8]">
-                  <div className="text-lg font-medium text-white px-4 text-center">
-                    {db.name}
+                  {/* Back */}
+                  <div className="absolute inset-0 flex items-center justify-center border border-[#C573E6] border-2 rounded-md bg-v9-secondary-black [backface-visibility:hidden] [transform:rotateY(180deg)] shadow-md shadow-[#5904A8]">
+                    <div className="text-lg font-medium text-white px-4 text-center">
+                      {db.name}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
 
-      {/**Tools */}
-      <h3 className="text-3xl font-medium mt-5 sm:mt-8">Tools (CI/CD)</h3>
-      <div className="mt-5">
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 grids-row-auto auto-rows-fr gap-x-6 gap-y-6">
-          {toolsList.map((tool, index) => (
-            <div
-              key={index}
-              className="relative h-32 [perspective:1000px] group"
-              onClick={() => {
-                setFlippedTool(flippedTool === index ? null : index);
-                void sendGTMEvent("tool_card_click", { skill_name: tool.name });
-              }}
-            >
-              <div className={`relative h-full w-full transition-transform duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] ${flippedTool === index ? '[transform:rotateY(180deg)]' : ''}`}>
-                {/* Front */}
-                <div className="absolute inset-0 flex items-center justify-center text-5xl border border-[#C889E6] rounded-md bg-v9-secondary-black [backface-visibility:hidden]">
-                  <div className="flex px-6 py-6 opacity-90 justify-center">
-                    {React.createElement(tool.icon as React.ElementType)}
+        {/**Tools */}
+        <h3 className="text-3xl font-medium mt-5 sm:mt-8">Tools (CI/CD)</h3>
+        <div className="mt-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 grids-row-auto auto-rows-fr gap-x-6 gap-y-6">
+            {toolsList.map((tool, index) => (
+              <div
+                key={index}
+                role="button"
+                tabIndex={0}
+                aria-label={tool.name}
+                className="relative h-32 [perspective:1000px] group"
+                onClick={() => {
+                  setFlippedTool(flippedTool === index ? null : index);
+                  void sendGTMEvent("tool_card_click", { skill_name: tool.name });
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setFlippedTool(flippedTool === index ? null : index);
+                  }
+                }}
+              >
+                <div className={`relative h-full w-full transition-transform duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] ${flippedTool === index ? '[transform:rotateY(180deg)]' : ''}`}>
+                  {/* Front */}
+                  <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center text-5xl border border-[#C889E6] rounded-md bg-v9-secondary-black [backface-visibility:hidden]">
+                    <div className="flex px-6 py-6 opacity-90 justify-center">
+                      {React.createElement(tool.icon as React.ElementType)}
+                    </div>
                   </div>
-                </div>
-                {/* Back */}
-                <div className="absolute inset-0 flex items-center justify-center border border-[#C573E6] border-2 rounded-md bg-v9-secondary-black [backface-visibility:hidden] [transform:rotateY(180deg)] shadow-md shadow-[#5904A8]">
-                  <div className="text-lg font-medium text-white px-4 text-center">
-                    {tool.name}
+                  {/* Back */}
+                  <div className="absolute inset-0 flex items-center justify-center border border-[#C573E6] border-2 rounded-md bg-v9-secondary-black [backface-visibility:hidden] [transform:rotateY(180deg)] shadow-md shadow-[#5904A8]">
+                    <div className="text-lg font-medium text-white px-4 text-center">
+                      {tool.name}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
 
       {/*Projects Section*/}
-      <div className="mt-20 sm:mt-32" id="projects">
+      <section className="mt-20 sm:mt-32" id="projects" aria-labelledby="projects-heading">
         <div className="flex justify-between mb-10 items-center">
-          <h2 className="flex text-4xl sm:text-5xl font-medium">Projects</h2>
+          <h2 id="projects-heading" className="flex text-4xl sm:text-5xl font-medium">Projects</h2>
           {projectList.length > 6 && (
             <Button onClick={() => {
               setShowAllProjects(!showAllProjects);
@@ -342,7 +369,7 @@ export default function Home() {
             <ProjectCard key={index} {...project} />
           ))}
         </div>
-      </div>
+      </section>
 
       {/**Contact Email Section*/}
       {/*<div className="mt-20 sm:mt-32">

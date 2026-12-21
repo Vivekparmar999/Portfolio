@@ -5,6 +5,8 @@ export default function Document() {
   return (
     <Html lang="en" className="dark">
       <Head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* Add Google Analytics Global Site Tag */}
           <script
             dangerouslySetInnerHTML={{
@@ -22,10 +24,6 @@ export default function Document() {
             async
             src={`https://www.googletagmanager.com/gtm.js?id=${GA_MEASUREMENT_ID}`}
           ></script>
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.4.0/styles/github-dark.min.css"
-        ></link>
       </Head>
       <body className="bg-white dark:bg-v9-primary-black text-black dark:text-white transition-colors duration-300 custom-scroll-bar-x">
         <Main />

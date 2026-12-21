@@ -91,10 +91,11 @@ test('clicks retain their source page while geolocation resolves after navigatio
 });
 
 test('concurrent and later clicks share one lookup but each emit one event', async () => {
-  const env = environment(async () => response({ country_name: 'India' }));
+  const env = environment(async () => response({ country: 'India' }));
   await Promise.all([env.analytics.trackClick('first_click'), env.analytics.trackClick('second_click')]);
   await env.analytics.trackClick('third_click', { project_title: 'Portfolio' });
   assert.equal(env.fetches.length, 1);
+  assert.equal(env.fetches[0][0], '/api/geo');
   assert.equal(env.calls.length, 3);
   assert.equal(env.calls[2][2].project_title, 'Portfolio');
   assert.equal(env.fetches[0][1].credentials, 'omit');
@@ -209,3 +210,110 @@ for (const mode of ['production', 'development']) {
     assert.ok(!Object.hasOwn(sandbox.dataLayer[0][1], 'debug_mode'));
   });
 }
+
+function geoApiEnvironment(fetchResult = async () => response({})) {
+  const geoSource = ts.transpileModule(
+    readFileSync(path.join(__dirname, '../pages/api/geo.ts'), 'utf8'),
+    { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } },
+  ).outputText;
+  const fetches = [];
+  const module = { exports: {} };
+  vm.runInNewContext(geoSource, {
+    module,
+    exports: module.exports,
+    require,
+    Intl,
+    AbortController,
+    setTimeout,
+    clearTimeout,
+    encodeURIComponent,
+    decodeURIComponent,
+    fetch(...args) { fetches.push(args); return fetchResult(...args); },
+  });
+  async function invoke(method = 'GET', headers = {}) {
+    const resHeaders = {};
+    let statusCode;
+    let body;
+    const res = {
+      setHeader(name, value) { resHeaders[name.toLowerCase()] = value; },
+      status(code) { statusCode = code; return res; },
+      json(payload) { body = JSON.parse(JSON.stringify(payload)); return res; },
+    };
+    await module.exports.default({ method, headers }, res);
+    return { statusCode, headers: resHeaders, body };
+  }
+  return { invoke, fetches };
+}
+
+test('/api/geo prefers Vercel IP headers and avoids external calls', async () => {
+  const api = geoApiEnvironment();
+  const result = await api.invoke('GET', {
+    'x-vercel-ip-country': 'US',
+    'x-vercel-ip-country-region': 'CA',
+    'x-vercel-ip-city': 'San%20Francisco',
+  });
+  assert.equal(result.statusCode, 200);
+  assert.equal(result.headers['cache-control'], 'no-store');
+  assert.deepEqual(result.body, { country: 'United States', region: 'CA', city: 'San Francisco' });
+  assert.equal(api.fetches.length, 0);
+});
+
+test('/api/geo falls back to server-side ipwho.is on localhost and strips sensitive fields', async () => {
+  const api = geoApiEnvironment(async () => response({
+    success: true,
+    country: 'India',
+    region: 'Gujarat',
+    city: 'Ahmedabad',
+    ip: '1.2.3.4',
+    latitude: 23,
+    longitude: 72,
+  }));
+  const result = await api.invoke('GET', { 'x-forwarded-for': '127.0.0.1' });
+  assert.equal(result.statusCode, 200);
+  assert.equal(api.fetches.length, 1);
+  assert.equal(api.fetches[0][0], 'https://ipwho.is/');
+  assert.deepEqual(result.body, { country: 'India', region: 'Gujarat', city: 'Ahmedabad' });
+});
+
+test('/api/geo falls back to geojs when ipwho.is fails or rate-limits', async () => {
+  const api = geoApiEnvironment(async (url) => {
+    if (url.startsWith('https://ipwho.is/')) return { ok: false, status: 429 };
+    return response({ country: 'India', region: 'Gujarat', city: 'Ahmedabad' });
+  });
+  const result = await api.invoke('GET');
+  assert.equal(result.statusCode, 200);
+  assert.equal(api.fetches.length, 2);
+  assert.equal(api.fetches[0][0], 'https://ipwho.is/');
+  assert.equal(api.fetches[1][0], 'https://get.geojs.io/v1/ip/geo.json');
+  assert.deepEqual(result.body, { country: 'India', region: 'Gujarat', city: 'Ahmedabad' });
+});
+
+test('/api/geo forwards valid public client IP and rejects spoofed or private IPs', async () => {
+  const publicApi = geoApiEnvironment(async () => response({ success: true, country: 'Germany', region: 'Berlin', city: 'Berlin' }));
+  await publicApi.invoke('GET', { 'x-forwarded-for': '8.8.8.8, 10.0.0.1' });
+  assert.equal(publicApi.fetches[0][0], 'https://ipwho.is/8.8.8.8');
+
+  const spoofedApi = geoApiEnvironment(async () => response({ success: true, country: 'India' }));
+  await spoofedApi.invoke('GET', { 'x-forwarded-for': '../admin' });
+  assert.equal(spoofedApi.fetches[0][0], 'https://ipwho.is/');
+});
+
+test('/api/geo returns 200 empty object when upstream is rate-limited or unreachable', async () => {
+  const rateLimited = geoApiEnvironment(async () => ({ ok: false, status: 429 }));
+  const res1 = await rateLimited.invoke('GET');
+  assert.equal(res1.statusCode, 200);
+  assert.deepEqual(res1.body, {});
+
+  const failed = geoApiEnvironment(async () => { throw new Error('Network error'); });
+  const res2 = await failed.invoke('GET');
+  assert.equal(res2.statusCode, 200);
+  assert.deepEqual(res2.body, {});
+});
+
+test('/api/geo rejects non-GET methods with 405', async () => {
+  const api = geoApiEnvironment();
+  const result = await api.invoke('POST');
+  assert.equal(result.statusCode, 405);
+  assert.equal(result.headers.allow, 'GET');
+  assert.equal(api.fetches.length, 0);
+});

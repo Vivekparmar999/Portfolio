@@ -13,7 +13,7 @@ const Header = ({ currentLink = "" })=>{
   };
   const [isHmMenuBtnClicked, setIsHmMenuBtnClicked] = useState(false);
     return (
-      <div className="sticky top-0 z-50 dark:text-slate-300 bg-v9-primary-black">
+      <header className="sticky top-0 z-50 dark:text-slate-300 bg-v9-primary-black">
         {/**Added justify center to move below div of 1000px to center */}
         <div className="flex justify-center">
           <div className="w-full flex justify-between px-10 py-4 sm:w-[600px] md:w-[700px] lg:w-[800px] xl:w-[1000px] 2xl:w-[1200px]">
@@ -23,13 +23,18 @@ const Header = ({ currentLink = "" })=>{
               </Link>
             </div>
 
-          <div className="w-8 sm:hidden"
-          onClick={()=>{
-            setIsHmMenuBtnClicked(!isHmMenuBtnClicked);
-            handleLinkClick("mobile_menu_toggle_click");
-          }}
+          <button
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded={isHmMenuBtnClicked}
+            className="w-8 sm:hidden bg-transparent border-0 p-0"
+            onClick={()=>{
+              setIsHmMenuBtnClicked(!isHmMenuBtnClicked);
+              handleLinkClick("mobile_menu_toggle_click");
+            }}
           >
             <svg
+              aria-hidden="true"
               className="w-full cursor-pointer"
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 10 10"
@@ -80,9 +85,9 @@ const Header = ({ currentLink = "" })=>{
                 />
               </rect>
             </svg>
-          </div>
+          </button>
 
-            <div className={`${isHmMenuBtnClicked? "flex":"hidden"} sm:flex absolute text-right right-0 top-full bg-v9-secondary-black border border-v9-light-grey border-opacity-40  rounded p-2 sm:p-0 sm:border-none sm:bg-transparent sm:top-0 sm:right mr-10 sm:m-0 flex-col sm:relative sm:flex-row items-center transition-none `}>
+            <nav aria-label="Primary navigation" className={`${isHmMenuBtnClicked? "flex":"hidden"} sm:flex absolute text-right right-0 top-full bg-v9-secondary-black border border-v9-light-grey border-opacity-40  rounded p-2 sm:p-0 sm:border-none sm:bg-transparent sm:top-0 sm:right mr-10 sm:m-0 flex-col sm:relative sm:flex-row items-center transition-none `}>
               <Link
                 href={URLS.home}
                 className={`mx-2 w-full mb-2 sm:mb-0 sm:w-auto ${currentLink === '' ? 'text-v9-yellow' : 'hover:text-white'} underline-offset-2`}
@@ -115,12 +120,12 @@ const Header = ({ currentLink = "" })=>{
               >
                 Github
               </Link>
-            </div>
+            </nav>
           </div>
 
         </div>
         <div className="w-full dark:bg-gray-200 bg-black h-1"></div>
-      </div>
+      </header>
     );
 }
 

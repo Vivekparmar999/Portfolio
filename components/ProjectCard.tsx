@@ -12,6 +12,9 @@ export type ProjectCardProps = {
   category: string;
 };
 export default function ProjectCard(props: ProjectCardProps) {
+  const slug = props.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  const viewId = `view-project-${slug}`;
+  const demoId = `demo-project-${slug}`;
   {
     /*
   const [cardId,setCardId]=useState<string>("");
@@ -21,7 +24,7 @@ export default function ProjectCard(props: ProjectCardProps) {
 */
   }
   return (
-    <div
+    <article
       data-cursor-focusable="true"
       className="flex flex-col justify-between border border-gray-100/10 rounded-md px-6 py-6 bg-v9-secondary-black transition-colors"
     >
@@ -32,6 +35,7 @@ export default function ProjectCard(props: ProjectCardProps) {
             <div className=" text-v9-yellow flex items-center">
               <span className="mr-2">{props.stars}</span>
               <svg
+                aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 16 16"
                 width={'14px'}
@@ -58,7 +62,7 @@ export default function ProjectCard(props: ProjectCardProps) {
               key={i}
               className="m-1 opacity-80"
               src={`${badgeImage[badge.toLowerCase()]}`}
-              alt={`${badge} badge image`}
+              alt={`${badge} technology badge`}
               loading="lazy"
               decoding="async"
             />
@@ -74,13 +78,14 @@ export default function ProjectCard(props: ProjectCardProps) {
                 void sendGTMEvent("project_source_click", { project_title: props.title, link_url: props.github_url });
               }}
               className="mx-1 flex-1"
-              id={`view-project-button`}
+              id={viewId}
             >
-              <span data-cursor={`view-project-button}`} className="mr-2">
+              <span data-cursor={viewId} className="mr-2">
                 View Project
               </span>
               <svg
-                data-cursor={`view-project-button`}
+                aria-hidden="true"
+                data-cursor={viewId}
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
                 width={'14px'}
@@ -106,13 +111,14 @@ export default function ProjectCard(props: ProjectCardProps) {
                 void sendGTMEvent("project_demo_click", { project_title: props.title, link_url: props.demo_url });
               }}
               className="mx-1 flex-1"
-              id={`demo-project-button`}
+              id={demoId}
             >
-              <span data-cursor={`demo-project-button`} className="mr-2">
+              <span data-cursor={demoId} className="mr-2">
                 Demo
               </span>
               <svg
-                data-cursor={`demo-project-button`}
+                aria-hidden="true"
+                data-cursor={demoId}
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
                 width={'14px'}
@@ -131,6 +137,6 @@ export default function ProjectCard(props: ProjectCardProps) {
           )}
         </div>
       </div>
-    </div>
+    </article>
   );
 }

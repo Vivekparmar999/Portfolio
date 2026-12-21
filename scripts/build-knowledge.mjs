@@ -13,11 +13,14 @@ const profile = read('profile.json');
 const skills = read('skills.json');
 const experience = read('experience.json');
 const projects = read('projects.json');
+const faq = read('faq.json');
 
 const years = Math.round((Date.now() - new Date(profile.careerStartDate)) / (365.25 * 24 * 3600 * 1000));
 const site = seo.siteUrl;
 const lines = [
   `# ${seo.name}`,
+  '',
+  `> ${seo.home.description}`,
   '',
   // "Profile" is always sent to the chatbot with every question (see ALWAYS_INCLUDE in the backend),
   // so keep the key facts here: current title, employer, location, experience.
@@ -33,6 +36,7 @@ const lines = [
   '## Contact and profiles',
   `- Website: ${site}`,
   `- Resume: ${site}/resume (PDF: ${site}/vivek%20Resume.pdf)`,
+  `- Machine-readable summary: ${site}/llms.txt`,
   '- LinkedIn: https://www.linkedin.com/in/vivek-parmar-0b10b4134/',
   '- GitHub: https://github.com/Vivekparmar999',
   '',
@@ -63,6 +67,13 @@ for (const project of [...projects].sort((a, b) => b.priority - a.priority)) {
   lines.push('', `### ${project.title}`, strip(project.tagline), `Technologies: ${project.badges.join(', ')}`);
   if (project.demo_url) lines.push(`Live demo: ${project.demo_url}`);
   if (project.github_url) lines.push(`Source code: ${project.github_url}`);
+}
+
+if (faq?.length) {
+  lines.push('', '## Frequently Asked Questions');
+  for (const item of faq) {
+    lines.push('', `### ${item.question}`, item.answer);
+  }
 }
 
 writeFileSync(join(root, 'public', 'llms-full.txt'), `${lines.join('\n')}\n`);

@@ -1,17 +1,36 @@
 {
   "siteUrl": "https://vivekparmar.vercel.app",
   "name": "Vivek Parmar",
+  "givenName": "Vivek",
+  "familyName": "Parmar",
   "siteName": "Vivek Parmar Portfolio",
   "jobTitle": "Senior AI-Native Full-Stack Engineer",
-  "image": "/android-chrome-512x512.png",
-  "imageAlt": "Vivek Parmar portfolio logo",
+  "locale": "en_IN",
+  "language": "en",
+  "lastUpdated": "2026-12-21",
+  "image": "/og-image.png",
+  "imageWidth": 1200,
+  "imageHeight": 630,
+  "imageAlt": "Vivek Parmar — Senior AI-Native Full-Stack Engineer specializing in Sitecore, AEM, .NET, Angular and React",
+  "keywords": [
+    "Vivek Parmar",
+    "Senior AI-Native Full-Stack Engineer",
+    "Sitecore Certified Developer",
+    "Adobe Experience Manager",
+    "AEM Developer",
+    ".NET Developer",
+    "Angular Developer",
+    "React Developer",
+    "Next.js",
+    "Ahmedabad Software Engineer"
+  ],
   "home": {
-    "title": "Vivek Parmar | Senior AI-Native Full-Stack Engineer | Sitecore, AEM & React",
-    "description": "Vivek Parmar is a Senior AI-Native Full-Stack Engineer in Ahmedabad, India, working with Sitecore, AEM, .NET, Angular and React. Explore his experience, projects and resume."
+    "title": "Vivek Parmar | Senior AI-Native Full-Stack Engineer",
+    "description": "Vivek Parmar is a Senior AI-Native Full-Stack Engineer in Ahmedabad, India specializing in Sitecore, AEM, .NET, Angular and React. View projects and resume."
   },
   "resume": {
     "title": "Vivek Parmar Resume | Senior AI-Native Full-Stack Engineer",
-    "description": "View or download Vivek Parmar's resume as a Senior AI-Native Full-Stack Engineer, with experience in Sitecore, AEM, .NET, Angular and React."
+    "description": "View or download Vivek Parmar's resume as a Senior AI-Native Full-Stack Engineer with experience in Sitecore, AEM, .NET, Angular and React."
   },
   "skills": [
     "Sitecore",
@@ -23,6 +42,18 @@
     "JavaScript",
     "MySQL",
     "MongoDB",
-    "Redis"
+    "Redis",
+    "Apache Solr",
+    "Azure Pipelines",
+    "Storybook",
+    "MUI",
+    "Java",
+    "OSGi",
+    "Apache Sling",
+    "WCAG 2.1 Accessibility",
+    "Technical SEO",
+    "Adobe Analytics",
+    "AI-Native Software Engineering",
+    "Model Context Protocol (MCP)"
   ]
 }

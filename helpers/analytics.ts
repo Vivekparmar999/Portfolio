@@ -35,13 +35,14 @@ function getGeography(): Promise<Geography> {
   if (geographyRequest) return geographyRequest;
   const controller = new AbortController();
   let timeout: ReturnType<typeof setTimeout>;
+  const timeoutMs = process.env.NODE_ENV === 'production' ? GEOLOCATION_TIMEOUT_MS : 5000;
   const deadline = new Promise<Geography>((resolve) => {
     timeout = setTimeout(() => {
       controller.abort();
       resolve({});
-    }, GEOLOCATION_TIMEOUT_MS);
+    }, timeoutMs);
   });
-  const request = fetch('https://ipapi.co/json/', {
+  const request = fetch('/api/geo', {
     signal: controller.signal,
     credentials: 'omit',
     referrerPolicy: 'no-referrer',
@@ -51,7 +52,7 @@ function getGeography(): Promise<Geography> {
     if (data.error) return {};
     const text = (value: unknown) => typeof value === 'string' ? value.slice(0, 100) : undefined;
     return {
-      country: text(data.country_name),
+      country: text(data.country ?? data.country_name),
       region: text(data.region),
       city: text(data.city),
     };

@@ -83,7 +83,7 @@ These account settings cannot be changed or verified from this repository alone.
 
 Each instrumented click queues one custom event. Its source URL, title and timestamp are captured **at click time**, before navigation. Analytics never prevents navigation.
 
-The first click starts an HTTPS request to `ipapi.co`. Concurrent and subsequent clicks reuse the result for that browser document, including SPA navigation. The lookup has a two-second deadline. Failures are also cached until a full reload to avoid repeated requests to a failing/rate-limited service.
+The first click starts a same-origin request to `/api/geo`, which reads Vercel's IP geolocation headers in production and falls back to server-side IP geolocation (`ipwho.is`, then `get.geojs.io`) when those headers are absent (such as on `localhost`). Concurrent and subsequent clicks reuse the result for that browser document, including SPA navigation. The lookup has a two-second deadline in production. Failures are also cached until a full reload to avoid repeated requests to a failing/rate-limited service.
 
 Events contain:
 

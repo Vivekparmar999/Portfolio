@@ -1,19 +1,23 @@
 # Vivek Parmar
 
-> Vivek Parmar is a Senior AI-Native Full-Stack Engineer based in Ahmedabad, Gujarat, India. His portfolio covers professional experience, software projects, technical skills and a downloadable resume.
+> Vivek Parmar is a Senior AI-Native Full-Stack Engineer and Sitecore Certified Developer based in Ahmedabad, Gujarat, India. He is a Senior Software Engineer at eInfochips (since October 2021) building enterprise websites and full-stack applications with Sitecore CMS, Adobe Experience Manager (AEM), .NET, Angular, React, and Next.js.
 
-Vivek works with Sitecore, Adobe Experience Manager (AEM), .NET, Angular, React and JavaScript. His portfolio also includes Next.js, MySQL, MongoDB and Redis.
+Vivek specializes in enterprise CMS architecture, full-stack web engineering, technical SEO, WCAG 2.1 accessibility, and AI-native development workflows (Devin AI, agent skills, and MCP integrations). His work on Arrow.com spans AEM CMS (Sling, OSGi, Java), React, MUI, Storybook, Sitecore 10.3, Angular SSR, .NET 7, Apache Solr, MySQL, MongoDB, Redis, and CI/CD pipelines (Azure Pipelines, AEM Pipelines, TeamCity, Octopus Deploy).
 
 ## Portfolio
 
-- [Homepage](https://vivekparmar.vercel.app): Professional overview and public profile.
-- [Experience](https://vivekparmar.vercel.app/#experience): Software engineering work at eInfochips and an internship at Innoventix Solutions.
-- [Skills](https://vivekparmar.vercel.app/#skills): Web development, CMS, database and CI/CD skills.
-- [Projects](https://vivekparmar.vercel.app/#projects): E-commerce Website, Speak N Do Application and Portfolio.
-- [Resume](https://vivekparmar.vercel.app/resume): Resume page with a PDF download.
-- [Resume PDF](https://vivekparmar.vercel.app/vivek%20Resume.pdf): Downloadable resume.
+- [Homepage](https://vivekparmar.vercel.app): Professional overview, enterprise experience, skills, and projects.
+- [Experience](https://vivekparmar.vercel.app/#experience): Senior Software Engineer at eInfochips (Arrow.com AEM Redesign and Sitecore platform) and internship at Innoventix Solutions (HIPAA-compliant TeleHealth application).
+- [Skills](https://vivekparmar.vercel.app/#skills): Sitecore, AEM, .NET, Angular, React, Next.js, JavaScript, MySQL, MongoDB, Redis, GitHub, Octopus Deploy, and TeamCity.
+- [Projects](https://vivekparmar.vercel.app/#projects): E-commerce Website, Speak N Do Application, and Portfolio.
+- [Resume](https://vivekparmar.vercel.app/resume): Resume page with an embedded PDF viewer and download link.
+- [Resume PDF](https://vivekparmar.vercel.app/vivek%20Resume.pdf): Downloadable PDF resume.
 
-## Public profiles and contact
+## Full Machine-Readable Context
 
-- [LinkedIn](https://www.linkedin.com/in/vivek-parmar-0b10b4134/): Professional profile, recommendations and a way to connect.
+- [Complete Portfolio Knowledge (llms-full.txt)](https://vivekparmar.vercel.app/llms-full.txt): Expanded markdown document containing Vivek's full profile, work highlights, technical stack, personal projects, and FAQ.
+
+## Public Profiles and Contact
+
+- [LinkedIn](https://www.linkedin.com/in/vivek-parmar-0b10b4134/): Professional profile, recommendations, and contact.
 - [GitHub](https://github.com/Vivekparmar999): Public code and repositories.

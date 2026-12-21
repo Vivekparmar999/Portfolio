@@ -1,0 +1,22 @@
+[
+  {
+    "question": "Who is Vivek Parmar and what is his current role?",
+    "answer": "Vivek Parmar is a Senior AI-Native Full-Stack Engineer based in Ahmedabad, Gujarat, India. He currently works as a Senior Software Engineer at eInfochips (since October 2021) and is a Sitecore Certified Developer building enterprise websites and full-stack web applications."
+  },
+  {
+    "question": "What technologies and CMS platforms does Vivek Parmar specialize in?",
+    "answer": "Vivek specializes in Sitecore CMS, Adobe Experience Manager (AEM), .NET, Angular, React, Next.js, and JavaScript, along with MySQL, MongoDB, and Redis databases. His toolchain also includes Apache Solr, MUI, Storybook, GitHub, Azure Pipelines, AEM Pipelines, TeamCity, and Octopus Deploy."
+  },
+  {
+    "question": "What enterprise projects has Vivek Parmar worked on?",
+    "answer": "At eInfochips, Vivek has worked on Arrow.com — first on the enterprise e-commerce platform built with Sitecore CMS (including a Sitecore 10.0.1 to 10.3.0 upgrade, headless Angular SSR, Apache Solr search, .NET 7 microservice migrations, WCAG 2.1 accessibility, and dynamic SEO sitemaps), and since January 2026 on the Arrow.com Redesign using AEM CMS (Sling, OSGi, Java), React, MUI, and Storybook. Earlier, he built a HIPAA-compliant TeleHealth application during his internship at Innoventix Solutions."
+  },
+  {
+    "question": "How does Vivek Parmar apply AI-native engineering practices?",
+    "answer": "On the Arrow.com redesign, Vivek leverages Devin AI, reusable agent skills, and Model Context Protocol (MCP) integrations to automate repetitive engineering workflows, improving development efficiency by 25%. His portfolio also includes an AI chat assistant powered by structured portfolio knowledge."
+  },
+  {
+    "question": "How can I view Vivek Parmar's resume or connect with him?",
+    "answer": "You can view his structured resume and download the PDF at https://vivekparmar.vercel.app/resume, explore his public repositories on GitHub (https://github.com/Vivekparmar999), or connect and read recommendations on LinkedIn (https://www.linkedin.com/in/vivek-parmar-0b10b4134/)."
+  }
+]
